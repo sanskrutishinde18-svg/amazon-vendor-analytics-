@@ -41,6 +41,90 @@ SELECT
     CONSTRAINT_NAME,
     REFERENCED_TABLE_NAME,
     REFERENCED_COLUMN_NAME
+
+    
+-- =====================================================
+-- 4. STANDARDISE DATE COLUMN DATA TYPES
+-- =====================================================
+
+ALTER TABLE orders
+MODIFY COLUMN order_date DATE;
+
+ALTER TABLE inventory_snapshots
+MODIFY COLUMN snapshot_date DATE;
+
+ALTER TABLE traffic_daily
+MODIFY COLUMN `date` DATE;
+
+
+-- Verify date column data types
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    COLUMN_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'amazon_vendor_analytics'
+  AND (
+      (TABLE_NAME = 'orders' AND COLUMN_NAME = 'order_date')
+      OR (TABLE_NAME = 'inventory_snapshots'
+          AND COLUMN_NAME = 'snapshot_date')
+      OR (TABLE_NAME = 'traffic_daily'
+          AND COLUMN_NAME = 'date')
+  );
+
+
+-- =====================================================
+-- 5. DEFINE PRIMARY KEYS
+-- =====================================================
+
+-- Orders
+
+ALTER TABLE orders
+MODIFY COLUMN order_id VARCHAR(20) NOT NULL;
+
+ALTER TABLE orders
+ADD PRIMARY KEY (order_id);
+
+
+-- Returns
+
+ALTER TABLE returns
+MODIFY COLUMN return_id VARCHAR(20) NOT NULL;
+
+ALTER TABLE returns
+ADD PRIMARY KEY (return_id);
+
+
+-- Customer Feedback
+
+ALTER TABLE customer_feedback
+ADD PRIMARY KEY (feedback_id);
+
+
+-- Promotions
+
+ALTER TABLE promotions
+MODIFY COLUMN promotion_id VARCHAR(20) NOT NULL;
+
+ALTER TABLE promotions
+ADD PRIMARY KEY (promotion_id);
+
+
+-- Inventory Snapshots
+
+ALTER TABLE inventory_snapshots
+MODIFY COLUMN product_id VARCHAR(10) NOT NULL;
+
+ALTER TABLE inventory_snapshots
+ADD PRIMARY KEY (snapshot_date, product_id);
+
+
+-- Traffic Daily
+
+ALTER TABLE traffic_daily
+ADD PRIMARY KEY (`date`, product_id);
+
 FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
 WHERE TABLE_SCHEMA = 'amazon_vendor_analytics'
   AND REFERENCED_TABLE_NAME IS NOT NULL;
