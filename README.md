@@ -79,6 +79,27 @@ The Power BI report contains five pages:
 4. **Inventory Analysis** — Inventory health, stock coverage and stockout trends.
 5. **Promotions & Traffic Analysis** — Promotion types, discount patterns, page views, clicks and attributed purchases.
 
+
+## Power BI Dashboard Gallery
+
+### 1. Executive Overview
+![Executive Overview](power_bi/Executive_overview_png.png)
+
+### 2. Vendor Performance
+![Vendor Dashboard](power_bi/vendor_dashboard.png)
+
+### 3. Product Analysis
+![Product Analysis](power_bi/product_analysis.png)
+
+### 4. Inventory Analysis
+![Inventory Analysis](power_bi/inventory_analysis.png)
+
+### 5. Promotions and Traffic Analysis
+![Promotions and Traffic Analysis](power_bi/promotion_traffic_analysis.png)
+
+**Interactive Dashboard:** [Download the Power BI file](power_bi/Amazon_Vendor_Analytics.pbix)
+
+
 ## 6. Key Business Findings
 
 - Total recorded sales were approximately 357.53K across 6,000 orders.
